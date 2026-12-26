@@ -1,6 +1,7 @@
 /* =============================================
    STARLINGS EDUCATION — Shared JavaScript
    ============================================= */
+import './src/styles/app.css';
 
 // ---- Navbar scroll effect ----
 function initNavbar() {
@@ -232,4 +233,6 @@ document.addEventListener('DOMContentLoaded', () => {
   animateCounters();
   initContactForm();
   initCarousels();
+  // Loaded lazily so the account code does not slow down the marketing pages.
+  import('./src/components/nav-auth.js').then((m) => m.initNavAuth());
 });
